@@ -164,9 +164,12 @@ def menu_edit(data):
     t[3] = pilihan_menu(f"Prioritas [{t[3]}]:", mh.daftar_prioritas, t[3])
 
     status_lama = t[4]
-    status_baru = input(f"Status saat ini: {status_lama}\nUbah ke (Belum/Selesai, Enter = tetap): ")
-    if status_baru.strip() == "":
-        status_baru = status_lama
+    status_baru = input(f"Status saat ini: {status_lama}\nUbah ke (Belum/Selesai, Enter = tetap): ").strip().capitalize()
+    
+    if status_baru.strip() == "Belum" or status_baru == "Selesai":
+        t[4] = status_baru
+    elif status_baru != "":
+        print("Pilihan tidak valid, status tidak diubah.")
 
     mf.simpan_tugas(data)
     print("Tugas berhasil diubah!")
